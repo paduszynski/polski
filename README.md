@@ -11,7 +11,7 @@ Wiedza o języku:
 - **Litery i głoski**: ile liter, ile głosek; po odpowiedzi rozkład na litery i głoski (dwuznaki, zmiękczenia).
 - **Sylaby**: ile sylab i dzielenie wyrazu na sylaby.
 
-Za odpowiedzi są gwiazdki (wspólna `skarbonka.js`, kopia z [Naukagier](https://paduszynski.github.io/naukagry/)); pigułka w nagłówku i „Gry ★” w menu prowadzą do gier.
+Za odpowiedzi są gwiazdki (wspólna `skarbonka.js`, kopia z [Naukagier](https://paduszynski.github.io/naukagry/)). W stopce „📊 Podsumowanie dla rodzica”: co dziecko robiło danego dnia i w ostatnich 7 dniach, plus zapis i wczytanie kopii postępów z pliku; pigułka w nagłówku i „Gry ★” w menu prowadzą do gier.
 
 Pod każdym ćwiczeniem jest krótka ściąga, a reguła pasująca do odpowiedzi podświetla się. Pełna **Ściąga** ma wszystkie reguły i słowa pokolorowane według postępu.
 

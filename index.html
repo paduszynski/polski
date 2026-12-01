@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Polski – ćwiczenia dla dzieci</title>
-<meta name="version" content="1.10">
+<meta name="version" content="1.11">
 <meta name="description" content="Polski – ćwiczenia dla dzieci: ó czy u, rz czy ż, ch czy h, dyktanda z lektorem, alfabet, litery i głoski, sylaby.">
 <meta name="theme-color" content="#1f3d99">
 <link rel="manifest" href="manifest.webmanifest">
@@ -293,7 +293,7 @@ footer{color:var(--muted);text-align:center;font-size:1rem;padding-block:8px 28p
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="logo">Ąę</span>Polski<span class="ver" title="Wersja 1.10">1.10</span></div>
+    <div class="brand"><span class="logo">Ąę</span>Polski<span class="ver" title="Wersja 1.11">1.11</span></div>
     <div class="wallet" id="wallet"></div>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -367,7 +367,7 @@ footer{color:var(--muted);text-align:center;font-size:1rem;padding-block:8px 28p
   </section>
 </main>
 
-<footer>Polski 1.10 · stuknij słowo w ściądze, żeby je usłyszeć · postęp zapisuje się w tej przeglądarce</footer>
+<footer>Polski 1.11 · stuknij słowo w ściądze, żeby je usłyszeć · postęp zapisuje się w tej przeglądarce<br><span id="sum-slot"></span></footer>
 <canvas id="confetti"></canvas>
 
 <script src="skarbonka.js"></script>
@@ -646,6 +646,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 // Named SKB, not S: S is already the local name for quiz settings and the current dictation sentence.
 const SKB = window.Skarbonka ? Skarbonka.session('polski') : null;
 if (SKB) Skarbonka.mountBadge($('wallet'), { session: SKB });
+if (window.Skarbonka && Skarbonka.mountSummaryButton) Skarbonka.mountSummaryButton(document.getElementById('sum-slot'));
 const LS = 'polski.v1';
 let store;
 try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
@@ -1478,6 +1479,7 @@ let playTab = null; // last module that gives stars (Ściąga does not)
     document.querySelectorAll('.tabpanel').forEach(p => p.hidden = p.id !== 'tab-' + name);
     items.forEach(i => i.setAttribute('aria-current', String(i.dataset.tab === name)));
     $('menu-title').textContent = items.find(i => i.dataset.tab === name).querySelector('b').textContent;
+    if (window.Skarbonka && Skarbonka.activity) Skarbonka.activity('polski', items.find(i => i.dataset.tab === name).querySelector('b').textContent);
     try { localStorage.setItem('polski.tab', name); } catch (e) {}
   }
   mb.onclick = e => { e.stopPropagation(); open(menu.hidden); };
